@@ -151,7 +151,26 @@ python -m src.test_pipeline "a lighthouse on a stormy cliff at dawn" "cinematic 
 
 ---
 
-## 5. Tech stack
+## 5. Demo
+
+The full pipeline runs end-to-end on the local 2× RTX 3090 setup. (LLM forge
+≈ a few seconds; SDXL render ≈ 90 s for 30–40 steps.)
+
+| | |
+|---|---|
+| Two-stage UI with a completed generation | `assets/ui_demo_result.png` |
+| Empty landing page | `assets/ui_landing.png` |
+| Sample output — photoreal snow leopard | `assets/sample_snow_leopard.png` |
+| Sample output — cinematic cat astronaut | `assets/sample_cat_astronaut.png` |
+
+Example: typing *"a majestic snow leopard on a misty himalayan ridge at sunrise"*
+→ the agent forges a full SDXL prompt (subject, lighting, lens, quality tags),
+a matching negative prompt, and recommends `style=photoreal, aspect 2:3,
+steps 30, guidance 7.5` → SDXL renders the portrait shown above.
+
+---
+
+## 6. Tech stack
 
 * **LLM:** Qwen2.5-3B-Instruct via 🤗 `transformers` (swappable → OpenAI API)
 * **Diffusion:** Stable Diffusion XL base 1.0 via 🤗 `diffusers`
@@ -160,7 +179,7 @@ python -m src.test_pipeline "a lighthouse on a stormy cliff at dawn" "cinematic 
 
 ---
 
-## 6. Deliverables map (for grading)
+## 7. Deliverables map (for grading)
 
 | Required deliverable | Location |
 |----------------------|----------|
@@ -172,7 +191,7 @@ python -m src.test_pipeline "a lighthouse on a stormy cliff at dawn" "cinematic 
 
 ---
 
-## 7. License / attribution
+## 8. License / attribution
 
 Built for educational use. Model weights are governed by their respective
 licenses (Qwen2.5 — Apache-2.0; SDXL — CreativeML OpenRAIL++-M).

@@ -96,7 +96,16 @@ misbehaves.
 img2img is constructed from the txt2img pipeline's `.components`, so the second
 mode adds **zero** extra weight memory.
 
-<!-- PHASE3_VERIFICATION -->
+**Verification (agent ran the pipeline headless before building the UI):**
+```
+$ python -m src.test_pipeline "a cat astronaut floating in a neon nebula" "cinematic film still"
+=== Stage 1: Prompt-Engineer Agent ===   [83.3s]  -> structured JSON prompt produced
+=== Stage 2: SDXL render (1344x768) ===  [92.2s]  -> outputs/smoketest_0001.png  (seed=42)
+OK: full pipeline works.
+```
+The agent also discovered a real-world quirk here: SDXL's CLIP text encoder
+truncates prompts beyond 77 tokens, so the system prompt was tuned to favour
+front-loaded, concise tag-style prompts.
 
 ---
 
