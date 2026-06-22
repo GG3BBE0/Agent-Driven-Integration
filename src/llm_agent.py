@@ -162,9 +162,15 @@ class _LocalLLM:
         dtype = getattr(torch, config.LLM_DTYPE, torch.bfloat16)
         print(f"[llm_agent] loading {config.LOCAL_LLM_MODEL} on {config.LLM_DEVICE} ...")
         self.tok = AutoTokenizer.from_pretrained(config.LOCAL_LLM_MODEL)
-        self.model = AutoModelForCausalLM.from_pretrained(
-            config.LOCAL_LLM_MODEL, torch_dtype=dtype
-        ).to(config.LLM_DEVICE)
+        # transformers >=4.56 / 5.x renamed `torch_dtype` -> `dtype`; support both.
+        try:
+            self.model = AutoModelForCausalLM.from_pretrained(
+                config.LOCAL_LLM_MODEL, dtype=dtype
+            ).to(config.LLM_DEVICE)
+        except TypeError:
+            self.model = AutoModelForCausalLM.from_pretrained(
+                config.LOCAL_LLM_MODEL, torch_dtype=dtype
+            ).to(config.LLM_DEVICE)
         self.model.eval()
         self.device = config.LLM_DEVICE
 
