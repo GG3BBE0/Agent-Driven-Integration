@@ -1,0 +1,15 @@
+# generated images
+outputs/*.png
+outputs/*.jpg
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# local config / secrets
+.env
+
+# model caches (downloaded on first run)
+*.safetensors
+*.bin

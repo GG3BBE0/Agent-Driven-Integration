@@ -1,0 +1,22 @@
+# PromptForge Studio — Python dependencies
+# Tested with Python 3.10 + CUDA 12.x on NVIDIA RTX 3090.
+#
+# PyTorch is intentionally NOT pinned here: install the build that matches your
+# CUDA toolkit first, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# then:  pip install -r requirements.txt
+
+diffusers>=0.31.0
+transformers>=4.45.0
+accelerate>=0.34.0
+safetensors>=0.4.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+gradio>=4.44.0
+Pillow>=10.0.0
+
+# Optional: only needed when PF_LLM_BACKEND=openai (Ollama / OpenRouter / NIM / Big Pickle)
+openai>=1.40.0
+
+# Optional: faster attention if your environment supports it
+# xformers
